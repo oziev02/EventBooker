@@ -1,0 +1,70 @@
+{{template "base.html" .}}
+
+{{define "title"}}Админ-панель - EventBooker{{end}}
+
+{{define "content"}}
+<h1>Админ-панель</h1>
+
+<div class="card">
+    <h2>Создать мероприятие</h2>
+    <a href="/admin/events/create" class="btn">Создать новое мероприятие</a>
+</div>
+
+<div class="card">
+    <h2>Мероприятия</h2>
+    {{if .events}}
+    <p>Количество мероприятий: {{len .events}}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Мест</th>
+                <th>Свободно</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .events}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td><strong>{{.Title}}</strong></td>
+                <td>{{.TotalSeats}}</td>
+                <td>{{.AvailableSeats}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p>Нет мероприятий</p>
+    {{end}}
+</div>
+
+<div class="card">
+    <h2>Пользователи</h2>
+    {{if .users}}
+    <p>Количество пользователей: {{len .users}}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Имя</th>
+                <th>Роль</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .users}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.Email}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Role}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p>Нет пользователей</p>
+    {{end}}
+</div>
+{{end}}

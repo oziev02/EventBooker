@@ -1,0 +1,80 @@
+{{define "register.html"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - EventBooker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: #2c3e50; color: white; padding: 1rem 0; margin-bottom: 2rem; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; }
+        nav a:hover { text-decoration: underline; }
+        .btn { display: inline-block; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border: none; cursor: pointer; border-radius: 5px; }
+        .btn:hover { background: #2980b9; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div>
+                <a href="/">EventBooker</a>
+            </div>
+            <div>
+                {{if .user_id}}
+                    <span>Привет, {{.user_name}}!</span>
+                    {{if eq .user_role "admin"}}
+                        <a href="/admin">Админ-панель</a>
+                    {{end}}
+                    <a href="/logout">Выход</a>
+                {{else}}
+                    <a href="/login">Вход</a>
+                    <a href="/register">Регистрация</a>
+                {{end}}
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div style="max-width: 400px; margin: 50px auto;">
+            <div class="card">
+                <h1>Регистрация</h1>
+                {{if .error}}
+                <div class="alert alert-error">{{.error}}</div>
+                {{end}}
+                <form action="/register" method="POST">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width:100%;">Зарегистрироваться</button>
+                </form>
+                
+                <p style="margin-top: 20px; text-align: center;">
+                    Уже есть аккаунт? <a href="/login">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+{{end}}

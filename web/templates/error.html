@@ -1,0 +1,12 @@
+{{template "base.html" .}}
+
+{{define "title"}}Ошибка - EventBooker{{end}}
+
+{{define "content"}}
+<div class="alert alert-error">
+    <h2>Ошибка</h2>
+    <p>{{if .error}}{{.error}}{{else}}Неизвестная ошибка{{end}}</p>
+    <a href="/" class="btn">Вернуться на главную</a>
+</div>
+{{end}}
+

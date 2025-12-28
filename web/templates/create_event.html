@@ -1,0 +1,48 @@
+{{template "base.html" .}}
+
+{{define "title"}}Создать мероприятие - EventBooker{{end}}
+
+{{define "content"}}
+<h1>Создать мероприятие</h1>
+
+<div class="card">
+    <form action="/admin/events/create" method="POST">
+        <div class="form-group">
+            <label for="title">Название *</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="4"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="date">Дата и время *</label>
+            <input type="datetime-local" id="date" name="date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="total_seats">Количество мест *</label>
+            <input type="number" id="total_seats" name="total_seats" min="1" required>
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="requires_payment" checked>
+                Требует оплаты
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label for="booking_expiration">Время жизни брони (минуты)</label>
+            <input type="number" id="booking_expiration" name="booking_expiration" min="1" value="30">
+            <small>Оставьте пустым для значения по умолчанию</small>
+        </div>
+        
+        <button type="submit" class="btn">Создать</button>
+        <a href="/admin" class="btn btn-danger">Отмена</a>
+    </form>
+</div>
+{{end}}
+
