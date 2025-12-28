@@ -4,8 +4,8 @@
 *.dll
 *.so
 *.dylib
-server
-eventbooker
+/server
+/eventbooker
 
 # Test binary
 *.test
